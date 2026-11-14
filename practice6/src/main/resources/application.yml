@@ -1,0 +1,22 @@
+spring:
+    application:
+        name: practice6
+
+    mvc:
+       problemdetails:
+        enabled: true
+
+server:
+    port: 8080
+
+external:
+    api:
+        base-url: ${EXTERNAL_API_BASE_URL:https://jsonplaceholder.typicode.com}
+        connect-timeout: 2s
+        read-timeout: 3s
+
+springdoc:
+    api-docs:
+        path: /v3/api-docs
+    swagger-ui:
+        path: /swagger-ui.html
