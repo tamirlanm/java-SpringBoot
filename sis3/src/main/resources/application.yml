@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: sis3
+
+  datasource:
+    url: jdbc:postgresql://localhost:5434/sis3_bank_db
+    username: postgres
+    password: ${POSTGRES_PASSWORD:sis3-local-password}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+  cache:
+    type: caffeine
+    cache-names:
+      - accounts
+    caffeine:
+      spec: maximumSize=100,expireAfterWrite=5m
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+
+    consumer:
+      group-id: account-audit-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+    listener:
+      ack-mode: record
+
+server:
+  port: 8080
+
+external:
+  api:
+    base-url: https://jsonplaceholder.typicode.com
+#    base-url: http://127.0.0.1:9999
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
