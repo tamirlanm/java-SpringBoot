@@ -1,0 +1,62 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### 1. Without token - 401
+GET http://localhost:8080/api/admin
+
+### 2. Without token - 401
+GET http://localhost:8080/api/student
+
+### 3. Student Login - 200
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "student",
+  "password": "student123"
+}
+
+> {%
+    client.global.set("studentToken", response.body.token);
+ %}
+
+
+### 4. Student accesses student endpoint - 200
+GET http://localhost:8080/api/student
+Authorization: Bearer {{studentToken}}
+
+### 5. Student accesses admin endpoint - 403
+GET http://localhost:8080/api/admin
+Authorization: Bearer {{studentToken}}
+
+### 6. Admin Login - 200
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+> {%
+    client.global.set("adminToken", response.body.token);
+%}
+
+### 7. Admin success admin endpoint - 200
+GET http://localhost:8080/api/admin
+Authorization: Bearer {{adminToken}}
+
+### 8. Invalid password - 401
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "wrongpassword"
+}
+
+
+### 9. Admin accesses student endpoint - 403
+GET http://localhost:8080/api/student
+Authorization: Bearer {{adminToken}}
