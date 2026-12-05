@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: practice8
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/practice8}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    open-in-view: false
+
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
